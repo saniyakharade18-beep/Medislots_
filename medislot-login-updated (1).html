@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEDISLOT | Login</title>
+<style>
+:root{--navy:#071426;--panel:#10243b;--cyan:#42d9e8;--muted:#a9b9ca;--white:#f5fbff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 80% 15%,#153b53 0,transparent 32%),linear-gradient(135deg,#06101f,#0b1d32 60%,#071426);color:var(--white);display:flex;align-items:center;justify-content:center;padding:28px}
+.login-card{width:min(100%,560px);background:rgba(10,27,46,.94);border:1px solid rgba(140,190,215,.22);border-radius:24px;overflow:hidden;position:relative;box-shadow:0 25px 80px #0008;padding:42px 54px 46px}
+.menu-wrap{position:absolute;top:22px;left:22px;z-index:5}
+.menu-button{width:44px;height:44px;border:1px solid #38536d;background:#10243b;color:white;border-radius:12px;font-size:25px;line-height:1;cursor:pointer}
+.menu{display:none;position:absolute;top:52px;left:0;width:190px;background:#132b44;border:1px solid #38536d;border-radius:12px;padding:7px;box-shadow:0 12px 30px #0008}
+.menu.open{display:block}
+.menu button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#eaf7ff;padding:12px;border-radius:8px;cursor:pointer;font-size:14px}
+.menu button:hover{background:#21435d}
+.brand{text-align:center;margin:10px 0 30px}
+.brand h1{font-size:clamp(38px,7vw,48px);letter-spacing:2px;margin:0;color:var(--white)}
+.brand h1 span{color:var(--cyan)}
+.brand p{color:var(--muted);font-size:13px;letter-spacing:1.3px;margin:9px 0 0;text-transform:uppercase}
+.form-panel h2{font-size:27px;margin:0 0 8px}
+.subtitle{color:var(--muted);margin:0 0 25px;line-height:1.5}
+label{display:block;font-size:13px;color:#dce9f2;margin:16px 0 8px}
+input,select{width:100%;padding:14px 15px;border-radius:10px;border:1px solid #38536d;background:#091a2c;color:white;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42d9e822}
+input::placeholder{color:#71879c}
+select:invalid{color:#71879c}
+select option{color:white;background:#10243b}
+.forgot{display:block;text-align:right;color:var(--cyan);font-size:13px;text-decoration:none;margin:12px 0 22px}
+.forgot:hover{text-decoration:underline}
+.submit{width:100%;padding:15px;border:0;border-radius:10px;background:var(--cyan);color:#052033;font-size:16px;font-weight:750;cursor:pointer;margin-top:8px}
+.submit:hover{filter:brightness(1.07)}
+.note{font-size:12px;color:#8fa5b8;line-height:1.5;margin-top:20px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.show{display:flex}
+.modal{width:min(100%,420px);background:#10243b;border:1px solid #38536d;border-radius:18px;padding:26px;box-shadow:0 20px 60px #0009}
+.modal h3{margin:0 0 8px}.modal p{color:var(--muted);font-size:14px;line-height:1.5}
+.modal-actions{display:flex;gap:10px;margin-top:20px}.modal-actions button{flex:1;padding:12px;border-radius:9px;cursor:pointer}
+.secondary{background:transparent;color:white;border:1px solid #49647d}.primary{background:var(--cyan);border:0;color:#052033;font-weight:700}
+@media(max-width:520px){body{padding:14px}.login-card{padding:82px 25px 32px}.brand{margin:0 0 26px}.brand h1{font-size:39px}.form-panel h2{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="login-card">
+  <div class="menu-wrap">
+    <button class="menu-button" id="menuButton" aria-label="Open login options" aria-expanded="false">⋮</button>
+    <nav class="menu" id="roleMenu" aria-label="Login options">
+      <button type="button" data-role="Patient">Patient Login</button>
+      <button type="button" data-role="Doctor">Doctor Login</button>
+      <button type="button" data-role="Admin">Admin Login</button>
+    </nav>
+  </div>
+
+  <header class="brand">
+    <h1>MEDI<span>SLOT</span></h1>
+    <p>Right Doctor · Right Date · Less Waiting</p>
+  </header>
+
+  <section class="form-panel">
+    <h2 id="formTitle">Patient Login</h2>
+    <p class="subtitle" id="formSubtitle">Welcome back. Sign in to manage your appointments.</p>
+    <form id="loginForm">
+      <div id="patientFields">
+        <label for="username">User name</label>
+        <input id="username" name="username" type="text" placeholder="Enter your user name" autocomplete="username">
+      </div>
+      <div id="doctorFields" hidden>
+        <label for="doctorName">Doctor name</label>
+        <input id="doctorName" name="doctorName" type="text" placeholder="Enter your full name">
+        <label for="hospitalName">Hospital name</label>
+        <input id="hospitalName" name="hospitalName" type="text" placeholder="Enter your hospital name">
+        <label for="specialization">Specialization</label>
+        <select id="specialization" name="specialization">
+          <option value="" disabled selected>Select your specialization</option>
+          <option value="Dermatologist">Dermatologist</option>
+          <option value="Cardiologist">Cardiologist</option>
+          <option value="Neurologist">Neurologist</option>
+          <option value="Pediatrician">Pediatrician</option>
+        </select>
+      </div>
+      <div id="adminFields" hidden>
+        <label for="adminName">Admin name</label>
+        <input id="adminName" name="adminName" type="text" placeholder="Enter your admin name">
+      </div>
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+      <a class="forgot" href="#" id="forgotLink">Forgot email?</a>
+      <button class="submit" type="submit">Login</button>
+    </form>
+    <p class="note">Demo interface: login and account recovery are visual prototypes. Connect secure authentication and role-based access before using real patient or hospital accounts.</p>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="recoveryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">Forgot your email?</h3>
+    <p>Enter your user name and contact your hospital administrator to verify the account and recover the registered email address.</p>
+    <label for="recoveryUsername">User name</label>
+    <input id="recoveryUsername" type="text" placeholder="Enter your user name">
+    <div class="modal-actions">
+      <button class="secondary" id="closeModal" type="button">Close</button>
+      <button class="primary" id="recoverySubmit" type="button">Continue</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const menuButton=document.getElementById('menuButton');
+const roleMenu=document.getElementById('roleMenu');
+const formTitle=document.getElementById('formTitle');
+const formSubtitle=document.getElementById('formSubtitle');
+const patientFields=document.getElementById('patientFields');
+const doctorFields=document.getElementById('doctorFields');
+const adminFields=document.getElementById('adminFields');
+const username=document.getElementById('username');
+const doctorName=document.getElementById('doctorName');
+const hospitalName=document.getElementById('hospitalName');
+const specialization=document.getElementById('specialization');
+const adminName=document.getElementById('adminName');
+let currentRole='Patient';
+
+function setRequired(container, required){
+  container.querySelectorAll('input,select').forEach(field=>field.required=required);
+}
+function selectRole(role){
+  currentRole=role;
+  formTitle.textContent=role+' Login';
+  formSubtitle.textContent=role==='Patient'
+    ?'Welcome back. Sign in to manage your appointments.'
+    :role==='Doctor'
+      ?'Enter your professional and hospital details to continue.'
+      :'Sign in to access the hospital administration dashboard.';
+  patientFields.hidden=role!=='Patient';
+  doctorFields.hidden=role!=='Doctor';
+  adminFields.hidden=role!=='Admin';
+  setRequired(patientFields,role==='Patient');
+  setRequired(doctorFields,role==='Doctor');
+  setRequired(adminFields,role==='Admin');
+  roleMenu.classList.remove('open');
+  menuButton.setAttribute('aria-expanded','false');
+}
+menuButton.addEventListener('click',()=>{
+  const isOpen=roleMenu.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded',String(isOpen));
+});
+document.querySelectorAll('[data-role]').forEach(button=>button.addEventListener('click',()=>selectRole(button.dataset.role)));
+
+document.getElementById('loginForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  alert(`${currentRole} login form is ready. Connect a secure authentication service to enable real sign-in.`);
+});
+const modal=document.getElementById('recoveryModal');
+document.getElementById('forgotLink').addEventListener('click',event=>{
+  event.preventDefault(); modal.classList.add('show');
+});
+document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+document.getElementById('recoverySubmit').addEventListener('click',()=>{
+  const recoveryName=document.getElementById('recoveryUsername').value.trim();
+  if(!recoveryName){alert('Please enter your user name.');return;}
+  alert('For this demo, please contact the hospital administrator to verify your account.');
+  modal.classList.remove('show');
+});
+modal.addEventListener('click',event=>{if(event.target===modal)modal.classList.remove('show')});
+</script>
+</body>
+</html>
